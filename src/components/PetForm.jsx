@@ -158,7 +158,7 @@ function PetForm({ petEmEdicao, onSalvar, onCancelar }) {
               especie={especie}
               visual={visual}
               rotulo="Prévia da criatura"
-              tamanho={140}
+              tamanho={200}
             />
             <button
               type="button"
