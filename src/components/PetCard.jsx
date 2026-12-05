@@ -1,17 +1,19 @@
+import PetAvatar from "./PetAvatar.jsx";
+
 function PetCard({ pet, onEditar, onRemover }) {
   const classeStatus = pet.status === "Disponível" ? "disponivel" : "adotado";
-  const imagemEhUrl = /^https?:\/\//i.test(pet.imagem ?? "");
 
   return (
     <article className={`card ${classeStatus}`}>
       <span className={`selo ${classeStatus}`}>{pet.status}</span>
 
       <div className="card-imagem">
-        {imagemEhUrl ? (
-          <img src={pet.imagem} alt={`Imagem de ${pet.nome}`} loading="lazy" />
-        ) : (
-          <span aria-hidden="true">{pet.imagem || "🐾"}</span>
-        )}
+        <PetAvatar
+          especie={pet.especie}
+          visual={pet.visual}
+          rotulo={`${pet.nome}, ${pet.especie}`}
+          tamanho={112}
+        />
       </div>
 
       <h3>{pet.nome}</h3>
@@ -19,7 +21,14 @@ function PetCard({ pet, onEditar, onRemover }) {
       <p className="detalhe">
         {pet.personalidade} · {pet.raridade}
       </p>
-      <p className="detalhe">⚡ Energia: {pet.energia}</p>
+      <p className="detalhe">Energia: {pet.energia}</p>
+      <meter
+        className="energia"
+        min="0"
+        max="100"
+        value={pet.energia}
+        aria-label={`Energia de ${pet.nome}`}
+      />
 
       <div className="acoes">
         <button

@@ -1,4 +1,5 @@
-// Dados de demonstração carregados na abertura da aplicação.
+// "visual" descreve o personagem (cor, chapéu, roupa e acessório); os ids
+// estão em data/visual.js.
 export const petsIniciais = [
   {
     id: 1,
@@ -8,7 +9,7 @@ export const petsIniciais = [
     personalidade: "Aventureiro",
     raridade: "Raro",
     status: "Disponível",
-    imagem: "🐉",
+    visual: { cor: "menta", chapeu: "bone", roupa: "macacao", acessorio: "sol" },
   },
   {
     id: 2,
@@ -18,7 +19,7 @@ export const petsIniciais = [
     personalidade: "Calmo",
     raridade: "Comum",
     status: "Disponível",
-    imagem: "🐙",
+    visual: { cor: "rosa", chapeu: "gorro", roupa: "cachecol", acessorio: "nenhum" },
   },
   {
     id: 3,
@@ -28,7 +29,7 @@ export const petsIniciais = [
     personalidade: "Brincalhão",
     raridade: "Épico",
     status: "Adotado",
-    imagem: "🐱",
+    visual: { cor: "lilas", chapeu: "laco", roupa: "moletom", acessorio: "nenhum" },
   },
   {
     id: 4,
@@ -38,6 +39,16 @@ export const petsIniciais = [
     personalidade: "Curioso",
     raridade: "Lendário",
     status: "Disponível",
-    imagem: "🤖",
+    visual: { cor: "nevoa", chapeu: "nenhum", roupa: "moletom", acessorio: "fone" },
+  },
+  {
+    id: 5,
+    nome: "Salvatore",
+    especie: "Fantasma",
+    energia: 66,
+    personalidade: "Vingativo",
+    raridade: "Épico",
+    status: "Disponível",
+    visual: { cor: "noite", chapeu: "mago", roupa: "capa", acessorio: "nenhum" },
   },
 ];

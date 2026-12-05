@@ -1,18 +1,49 @@
 import { useState } from "react";
 import { RARIDADES } from "../data/opcoes.js";
+import {
+  ACESSORIOS,
+  CHAPEUS,
+  CORES,
+  ESPECIES,
+  LOOKS,
+  ROUPAS,
+} from "../data/visual.js";
 import { validarPet } from "../utils/validarPet.js";
+import {
+  aplicarLook,
+  corPadraoDaEspecie,
+  lookAtivo,
+  normalizarVisual,
+  visualAleatorio,
+} from "../utils/visual.js";
+import PetAvatar from "./PetAvatar.jsx";
 
 function PetForm({ petEmEdicao, onSalvar, onCancelar }) {
   const [nome, setNome] = useState(petEmEdicao?.nome ?? "");
-  const [especie, setEspecie] = useState(petEmEdicao?.especie ?? "");
+  const [especie, setEspecie] = useState(petEmEdicao?.especie ?? ESPECIES[0].id);
   const [energia, setEnergia] = useState(petEmEdicao?.energia ?? 50);
   const [personalidade, setPersonalidade] = useState(
     petEmEdicao?.personalidade ?? ""
   );
   const [raridade, setRaridade] = useState(petEmEdicao?.raridade ?? "Comum");
   const [status, setStatus] = useState(petEmEdicao?.status ?? "Disponível");
-  const [imagem, setImagem] = useState(petEmEdicao?.imagem ?? "");
+  const [visual, setVisual] = useState(() =>
+    normalizarVisual(petEmEdicao?.visual, petEmEdicao?.especie ?? ESPECIES[0].id)
+  );
   const [erro, setErro] = useState("");
+
+  // Ao trocar de espécie, a cor acompanha a cor padrão da nova espécie,
+  // mas só se a pessoa ainda não tiver escolhido outra cor.
+  function trocarEspecie(novaEspecie) {
+    if (visual.cor === corPadraoDaEspecie(especie)) {
+      setVisual((atual) => ({ ...atual, cor: corPadraoDaEspecie(novaEspecie) }));
+    }
+    setEspecie(novaEspecie);
+  }
+
+  function mudarVisual(campo, valor) {
+    setVisual((atual) => ({ ...atual, [campo]: valor }));
+  }
 
   function enviarFormulario(event) {
     event.preventDefault();
@@ -33,7 +64,7 @@ function PetForm({ petEmEdicao, onSalvar, onCancelar }) {
       energia: Number(energia),
       raridade,
       status,
-      imagem: imagem.trim() || "🐾",
+      visual,
     });
   }
 
@@ -58,13 +89,16 @@ function PetForm({ petEmEdicao, onSalvar, onCancelar }) {
 
         <label className="campo">
           Espécie
-          <input
-            type="text"
+          <select
             value={especie}
-            onChange={(event) => setEspecie(event.target.value)}
-            maxLength={60}
-            required
-          />
+            onChange={(event) => trocarEspecie(event.target.value)}
+          >
+            {ESPECIES.map((opcao) => (
+              <option key={opcao.id} value={opcao.id}>
+                {opcao.id}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="campo">
@@ -113,16 +147,115 @@ function PetForm({ petEmEdicao, onSalvar, onCancelar }) {
           </select>
         </label>
 
-        <label className="campo">
-          Imagem (URL) ou emoji
-          <input
-            type="text"
-            value={imagem}
-            onChange={(event) => setImagem(event.target.value)}
-            maxLength={300}
-          />
-        </label>
       </div>
+
+      <fieldset className="visual">
+        <legend>Visual da criatura</legend>
+
+        <div className="visual-layout">
+          <div className="visual-previa">
+            <PetAvatar
+              especie={especie}
+              visual={visual}
+              rotulo="Prévia da criatura"
+              tamanho={140}
+            />
+            <button
+              type="button"
+              className="botao pequeno secundario"
+              onClick={() => setVisual(visualAleatorio())}
+            >
+              Surpresa
+            </button>
+          </div>
+
+          <div className="visual-controles">
+            <div className="campo">
+              Cor
+              <div className="cores">
+                {CORES.map((cor) => (
+                  <button
+                    key={cor.id}
+                    type="button"
+                    className={`cor ${visual.cor === cor.id ? "ativa" : ""}`}
+                    style={{ background: cor.base, borderColor: cor.escuro }}
+                    onClick={() => mudarVisual("cor", cor.id)}
+                    aria-label={cor.nome}
+                    aria-pressed={visual.cor === cor.id}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="campos">
+              <label className="campo">
+                Chapéu
+                <select
+                  value={visual.chapeu}
+                  onChange={(event) => mudarVisual("chapeu", event.target.value)}
+                >
+                  {CHAPEUS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="campo">
+                Roupa
+                <select
+                  value={visual.roupa}
+                  onChange={(event) => mudarVisual("roupa", event.target.value)}
+                >
+                  {ROUPAS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="campo">
+                Acessório
+                <select
+                  value={visual.acessorio}
+                  onChange={(event) => mudarVisual("acessorio", event.target.value)}
+                >
+                  {ACESSORIOS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div className="campo">
+          Looks prontos
+          <div className="looks">
+            {LOOKS.map((look) => (
+              <button
+                key={look.id}
+                type="button"
+                className={`look ${lookAtivo(visual, look) ? "ativo" : ""}`}
+                onClick={() => setVisual((atual) => aplicarLook(atual, look))}
+                aria-pressed={lookAtivo(visual, look)}
+              >
+                <PetAvatar
+                  especie={especie}
+                  visual={aplicarLook(visual, look)}
+                  rotulo=""
+                  tamanho={56}
+                />
+                <span>{look.nome}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </fieldset>
 
       {erro && <p className="aviso erro" role="alert">{erro}</p>}
 
