@@ -1,0 +1,94 @@
+/* Botões com efeito 3D.
+   A "espessura" é uma sombra sólida embaixo do botão (box-shadow sem desfoque).
+   No hover o botão sobe um pouco; no clique ele afunda até encostar na base. */
+
+.botao {
+  --cor: var(--destaque);
+  --cor-sombra: var(--destaque-sombra);
+  --cor-texto: var(--texto-no-destaque);
+  --espessura: 5px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--cor);
+  color: var(--cor-texto);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    0 var(--espessura) 0 var(--cor-sombra),
+    0 calc(var(--espessura) + 6px) 14px -4px rgb(0 0 0 / 0.25);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.botao:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    0 calc(var(--espessura) + 1px) 0 var(--cor-sombra),
+    0 calc(var(--espessura) + 8px) 16px -4px rgb(0 0 0 / 0.25);
+}
+
+.botao:active {
+  transform: translateY(var(--espessura));
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.2),
+    0 0 0 var(--cor-sombra),
+    0 1px 4px rgb(0 0 0 / 0.2);
+}
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.2),
+    0 var(--espessura) 0 var(--cor-sombra);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* variações: só trocam as três cores */
+
+.botao.secundario {
+  --cor: var(--secundario);
+  --cor-sombra: var(--secundario-sombra);
+  --cor-texto: var(--texto);
+}
+
+.botao.perigo {
+  --cor: var(--perigo);
+  --cor-sombra: var(--perigo-sombra);
+  --cor-texto: var(--texto-no-perigo);
+}
+
+.botao.pequeno {
+  --espessura: 4px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+}
+
+/* Quem prefere menos movimento não vê o botão se mexer. */
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition: none;
+  }
+
+  .botao:hover,
+  .botao:active {
+    transform: none;
+  }
+}

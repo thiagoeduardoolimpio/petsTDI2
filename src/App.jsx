@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTema } from "./hooks/useTema.js";
 import { petsIniciais } from "./data/pets.js";
 import PetCard from "./components/PetCard.jsx";
 import PetForm from "./components/PetForm.jsx";
@@ -11,7 +12,9 @@ function App() {
   const [pets, setPets] = useState(petsIniciais);
   const [petEmEdicao, setPetEmEdicao] = useState(null);
   const [mensagem, setMensagem] = useState("");
+  const [tema, alternar] = useTema();
   const timerMensagem = useRef(null);
+  
 
   // Cancela o aviso anterior para não apagar uma mensagem mais recente.
   function avisar(texto) {
@@ -66,6 +69,13 @@ function App() {
       <header className="topo">
         <h1>PixelPet Rescue</h1>
         <p>Adotar · Cuidar · Explorar</p>
+        <button
+          type="button"
+          className="botao pequeno secundario botao-tema"
+          onClick={alternar}
+        >
+          {tema === "escuro" ? "Tema claro" : "Tema escuro"}
+        </button>
       </header>
 
       <main>

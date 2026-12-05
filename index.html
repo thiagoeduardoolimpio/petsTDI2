@@ -5,6 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PixelPet Rescue</title>
+        <script>
+      // Aplica o tema antes de o React carregar, para a tela não piscar.
+      try {
+        var tema = JSON.parse(localStorage.getItem("pixelpet:tema"));
+        if (tema !== "claro" && tema !== "escuro") {
+          tema = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "escuro"
+            : "claro";
+        }
+        document.documentElement.dataset.tema = tema;
+      } catch (erro) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

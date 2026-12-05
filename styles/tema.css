@@ -1,0 +1,86 @@
+/* Variáveis de cor e medidas. Todo o resto do CSS usa só estes nomes,
+   então trocar de tema é trocar os valores aqui. */
+
+:root {
+  color-scheme: light;
+
+  --fonte: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+
+  /* fundo e superfícies */
+  --fundo: #fff8fb;
+  --fundo-brilho-1: #ffd9ea;
+  --fundo-brilho-2: #e6dcff;
+  --superficie: #ffffff;
+  --vidro: rgb(255 255 255 / 0.72);
+  --borda: #f0dbe6;
+
+  /* texto */
+  --texto: #3b2a4d;
+  --texto-suave: #6b5a7e;
+
+  /* destaque (botão principal) */
+  --destaque: #c2417f;
+  --destaque-sombra: #8d2a5c;
+  --destaque-suave: #fdeaf3;
+  --texto-no-destaque: #ffffff;
+
+  /* botão secundário */
+  --secundario: #f2e7f6;
+  --secundario-sombra: #d8c4e2;
+
+  /* botão perigoso */
+  --perigo: #c93a3a;
+  --perigo-sombra: #8f2323;
+  --texto-no-perigo: #ffffff;
+
+  /* status */
+  --ok: #17785a;
+  --texto-no-ok: #ffffff;
+  --ok-fundo: #dcf5ea;
+  --ok-texto: #0f6a4d;
+  --erro-fundo: #fde4e4;
+  --erro-texto: #a32424;
+
+  --foco: #6d4adf;
+
+  --sombra-suave: 0 8px 24px rgb(120 70 120 / 0.12);
+  --raio: 20px;
+  --raio-grande: 28px;
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --fundo: #13101d;
+  --fundo-brilho-1: #3a1f4d;
+  --fundo-brilho-2: #1c2b55;
+  --superficie: #1e1930;
+  --vidro: rgb(30 25 48 / 0.72);
+  --borda: #352a4f;
+
+  --texto: #f0eaff;
+  --texto-suave: #b9abd8;
+
+  --destaque: #ff7ab8;
+  --destaque-sombra: #b94a85;
+  --destaque-suave: #3a2040;
+  --texto-no-destaque: #2b1020;
+
+  --secundario: #2d2548;
+  --secundario-sombra: #171226;
+
+  --perigo: #ff7b86;
+  --perigo-sombra: #b13a46;
+  --texto-no-perigo: #2b0a10;
+
+  --ok: #4fd1a5;
+  --texto-no-ok: #08241a;
+  --ok-fundo: #173a31;
+  --ok-texto: #6fe3bb;
+  --erro-fundo: #46202a;
+  --erro-texto: #ff9aa4;
+
+  --foco: #8ec9ff;
+
+  --sombra-suave: 0 8px 28px rgb(0 0 0 / 0.4);
+}
