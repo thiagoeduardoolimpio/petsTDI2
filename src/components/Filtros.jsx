@@ -67,15 +67,6 @@ function Filtros({ filtros, personalidades, aoMudar, aoLimpar }) {
         </select>
       </label>
 
-      <label className="campo campo-check">
-        <input
-          type="checkbox"
-          checked={filtros.somenteFavoritos}
-          onChange={(evento) => mudar("somenteFavoritos", evento.target.checked)}
-        />
-        Só favoritos
-      </label>
-
       {temFiltroAtivo(filtros) && (
         <button type="button" className="botao pequeno secundario" onClick={aoLimpar}>
           Limpar filtros

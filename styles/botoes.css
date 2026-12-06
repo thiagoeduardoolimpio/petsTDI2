@@ -92,3 +92,32 @@
     transform: none;
   }
 }
+
+/* Botão flutuante "Nova criatura". */
+.botao.flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 30;
+  min-height: 52px;
+  padding: 10px 22px;
+  border-radius: 999px;
+}
+
+.botao.flutuante .fab-mais {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .botao.flutuante {
+    right: 14px;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    min-height: 46px;
+    padding: 8px 18px;
+  }
+
+  .fab-extra {
+    display: none;
+  }
+}

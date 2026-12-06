@@ -64,10 +64,16 @@
 
 .dialogo-acoes {
   justify-content: flex-end;
+  margin-top: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dialogo[open] {
     animation: none;
   }
+}
+
+/* Janela mais larga, usada pelo formulário da criatura. */
+.dialogo.largo {
+  width: min(780px, calc(100vw - 32px));
 }

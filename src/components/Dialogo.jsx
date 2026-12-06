@@ -3,7 +3,7 @@ import { useEffect, useId, useRef } from "react";
 // Janela sobre a tela, feita com o elemento nativo <dialog>.
 // O navegador já cuida de: fechar com Esc, prender o foco dentro da janela
 // e escurecer/desfocar o fundo (::backdrop, estilizado no CSS).
-function Dialogo({ aberto, aoFechar, titulo, children }) {
+function Dialogo({ aberto, aoFechar, titulo, largo = false, children }) {
   const ref = useRef(null);
   const idTitulo = useId();
 
@@ -24,7 +24,7 @@ function Dialogo({ aberto, aoFechar, titulo, children }) {
   return (
     <dialog
       ref={ref}
-      className="dialogo"
+      className={`dialogo ${largo ? "largo" : ""}`}
       aria-labelledby={idTitulo}
       onClose={aoFechar}
       onClick={cliqueNoFundo}

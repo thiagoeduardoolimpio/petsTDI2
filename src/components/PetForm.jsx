@@ -69,12 +69,7 @@ function PetForm({ petEmEdicao, onSalvar, onCancelar }) {
   }
 
   return (
-    <form
-      className={`formulario ${petEmEdicao ? "editando" : ""}`}
-      onSubmit={enviarFormulario}
-    >
-      <h2>{petEmEdicao ? "Editar criatura" : "Nova criatura"}</h2>
-
+    <form className="formulario" onSubmit={enviarFormulario}>
       <div className="campos">
         <label className="campo">
           Nome

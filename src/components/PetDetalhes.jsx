@@ -7,7 +7,7 @@ import { normalizarVisual } from "../utils/visual.js";
 const nomeDe = (lista, id) => lista.find((item) => item.id === id)?.nome ?? "";
 
 // Janela com todas as informações da criatura (o cartão mostra só um resumo).
-function PetDetalhes({ pet, aoFechar }) {
+function PetDetalhes({ pet, aoEditar, aoRemover, aoFechar }) {
   const visual = normalizarVisual(pet?.visual, pet?.especie);
 
   return (
@@ -58,6 +58,15 @@ function PetDetalhes({ pet, aoFechar }) {
               {nomeDe(ACESSORIOS, visual.acessorio).toLowerCase()}
             </dd>
           </dl>
+
+          <div className="acoes dialogo-acoes">
+            <button type="button" className="botao secundario" onClick={() => aoEditar(pet)}>
+              Editar
+            </button>
+            <button type="button" className="botao perigo" onClick={() => aoRemover(pet)}>
+              Remover
+            </button>
+          </div>
         </div>
       )}
     </Dialogo>

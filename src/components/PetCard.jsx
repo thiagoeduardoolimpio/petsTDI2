@@ -1,13 +1,22 @@
 import IconeCoracao from "./IconeCoracao.jsx";
 import PetAvatar from "./PetAvatar.jsx";
 
-function PetCard({ pet, onAdotar, onDetalhes, onFavoritar, onEditar, onRemover }) {
+// Cartão da lista: mostra só o resumo. O restante fica na janela de detalhes.
+function PetCard({ pet, onAdotar, onDetalhes, onFavoritar }) {
   const adotado = pet.status === "Adotado";
   const classeStatus = adotado ? "adotado" : "disponivel";
 
   return (
     <article className={`card ${classeStatus}`}>
-      <span className={`selo ${classeStatus}`}>{pet.status}</span>
+      {/* O personagem fica "saindo" pela borda de cima do cartão. */}
+      <div className="card-palco">
+        <PetAvatar
+          especie={pet.especie}
+          visual={pet.visual}
+          rotulo={`${pet.nome}, ${pet.especie}`}
+          tamanho={120}
+        />
+      </div>
 
       <button
         type="button"
@@ -23,28 +32,24 @@ function PetCard({ pet, onAdotar, onDetalhes, onFavoritar, onEditar, onRemover }
         <IconeCoracao cheio={pet.favorito === true} />
       </button>
 
-      <div className="card-imagem">
-        <PetAvatar
-          especie={pet.especie}
-          visual={pet.visual}
-          rotulo={`${pet.nome}, ${pet.especie}`}
-          tamanho={112}
-        />
-      </div>
-
       <h3>{pet.nome}</h3>
-      <p className="especie">{pet.especie}</p>
-      <p className="detalhe">
-        {pet.personalidade} · {pet.raridade}
+      <p className="especie">
+        {pet.especie} · {pet.raridade}
       </p>
-      <p className="detalhe">Energia: {pet.energia}</p>
-      <meter
-        className="energia"
-        min="0"
-        max="100"
-        value={pet.energia}
-        aria-label={`Energia de ${pet.nome}`}
-      />
+      <p className="detalhe">{pet.personalidade}</p>
+      <span className={`selo ${classeStatus}`}>{pet.status}</span>
+
+      <div className="energia-linha">
+        <span>Energia</span>
+        <meter
+          className="energia"
+          min="0"
+          max="100"
+          value={pet.energia}
+          aria-label={`Energia de ${pet.nome}`}
+        />
+        <span>{pet.energia}</span>
+      </div>
 
       <div className="acoes">
         <button
@@ -63,22 +68,6 @@ function PetCard({ pet, onAdotar, onDetalhes, onFavoritar, onEditar, onRemover }
           aria-label={`Ver detalhes de ${pet.nome}`}
         >
           Detalhes
-        </button>
-        <button
-          type="button"
-          className="botao pequeno"
-          onClick={() => onEditar(pet)}
-          aria-label={`Editar ${pet.nome}`}
-        >
-          Editar
-        </button>
-        <button
-          type="button"
-          className="botao pequeno perigo"
-          onClick={() => onRemover(pet)}
-          aria-label={`Remover ${pet.nome}`}
-        >
-          Remover
         </button>
       </div>
     </article>
