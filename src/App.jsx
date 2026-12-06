@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { useTema } from "./hooks/useTema.js";
-import { petsIniciais } from "./data/pets.js";
 import PetCard from "./components/PetCard.jsx";
 import PetForm from "./components/PetForm.jsx";
-
-function gerarId() {
-  return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
-}
+import Confirmacao from "./components/Confirmacao.jsx";
+import { useTema } from "./hooks/useTema.js";
+import { gerarId } from "./utils/id.js";
+import { carregarPets, salvarPets } from "./utils/persistencia.js";
 
 function App() {
-  const [pets, setPets] = useState(petsIniciais);
+  // carregarPets lê o localStorage só na primeira renderização.
+  const [pets, setPets] = useState(carregarPets);
   const [petEmEdicao, setPetEmEdicao] = useState(null);
   const [mensagem, setMensagem] = useState("");
+  const [petParaRemover, setPetParaRemover] = useState(null);
   const [tema, alternar] = useTema();
   const timerMensagem = useRef(null);
-  
 
   // Cancela o aviso anterior para não apagar uma mensagem mais recente.
   function avisar(texto) {
@@ -26,6 +25,11 @@ function App() {
   useEffect(() => {
     return () => clearTimeout(timerMensagem.current);
   }, []);
+
+  // Toda vez que a lista muda (cadastro, edição, remoção...), salva de novo.
+  useEffect(() => {
+    salvarPets(pets);
+  }, [pets]);
 
   function salvarPet(dados) {
     if (petEmEdicao) {
@@ -48,12 +52,15 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function removerPet(pet) {
-    const confirmou = window.confirm(
-      `Remover ${pet.nome}? Esta ação não pode ser desfeita.`
-    );
+  // O botão "Remover" do cartão só abre a confirmação...
+  function pedirRemocao(pet) {
+    setPetParaRemover(pet);
+  }
 
-    if (!confirmou) return;
+  // ...e a remoção de verdade acontece quando a pessoa confirma.
+  function confirmarRemocao() {
+    const pet = petParaRemover;
+    setPetParaRemover(null);
 
     setPets((lista) => lista.filter((item) => item.id !== pet.id));
 
@@ -102,11 +109,21 @@ function App() {
               key={pet.id}
               pet={pet}
               onEditar={iniciarEdicao}
-              onRemover={removerPet}
+              onRemover={pedirRemocao}
             />
           ))}
         </section>
       </main>
+
+      <Confirmacao
+        aberto={petParaRemover !== null}
+        titulo="Remover criatura"
+        texto={`Remover ${petParaRemover?.nome}? Esta ação não pode ser desfeita.`}
+        rotuloConfirmar="Remover"
+        perigo
+        aoConfirmar={confirmarRemocao}
+        aoCancelar={() => setPetParaRemover(null)}
+      />
     </div>
   );
 }
