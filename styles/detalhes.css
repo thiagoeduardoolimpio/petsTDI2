@@ -1,0 +1,24 @@
+.detalhes-palco {
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: var(--raio);
+  background: var(--destaque-suave);
+}
+
+.detalhes-lista {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.detalhes-lista dt {
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.detalhes-lista dd {
+  margin: 0;
+}

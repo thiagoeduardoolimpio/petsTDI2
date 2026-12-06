@@ -1,0 +1,69 @@
+.painel {
+  margin-top: 32px;
+  padding: 20px;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra-suave);
+}
+
+.painel h2,
+.painel h3 {
+  margin-top: 0;
+}
+
+.painel-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.painel-numeros li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--destaque-suave);
+}
+
+.painel-numeros strong {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.painel-numeros span {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.painel-especies {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painel-especies li {
+  display: grid;
+  grid-template-columns: 90px 1fr 28px;
+  align-items: center;
+  gap: 12px;
+}
+
+.barra {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--secundario);
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--destaque);
+}

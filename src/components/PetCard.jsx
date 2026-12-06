@@ -1,7 +1,7 @@
 import IconeCoracao from "./IconeCoracao.jsx";
 import PetAvatar from "./PetAvatar.jsx";
 
-function PetCard({ pet, onAdotar, onFavoritar, onEditar, onRemover }) {
+function PetCard({ pet, onAdotar, onDetalhes, onFavoritar, onEditar, onRemover }) {
   const adotado = pet.status === "Adotado";
   const classeStatus = adotado ? "adotado" : "disponivel";
 
@@ -55,6 +55,14 @@ function PetCard({ pet, onAdotar, onFavoritar, onEditar, onRemover }) {
           aria-label={adotado ? `${pet.nome} já foi adotado` : `Adotar ${pet.nome}`}
         >
           {adotado ? "Adotado" : "Adotar"}
+        </button>
+        <button
+          type="button"
+          className="botao pequeno secundario"
+          onClick={() => onDetalhes(pet)}
+          aria-label={`Ver detalhes de ${pet.nome}`}
+        >
+          Detalhes
         </button>
         <button
           type="button"

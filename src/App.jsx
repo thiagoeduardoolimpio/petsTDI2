@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import PetCard from "./components/PetCard.jsx";
 import PetForm from "./components/PetForm.jsx";
 import Confirmacao from "./components/Confirmacao.jsx";
+import EditarAbrigo from "./components/EditarAbrigo.jsx";
 import Filtros from "./components/Filtros.jsx";
+import Painel from "./components/Painel.jsx";
+import PetDetalhes from "./components/PetDetalhes.jsx";
 import { useTema } from "./hooks/useTema.js";
+import {
+  carregarNomeAbrigo,
+  salvarNomeAbrigo,
+} from "./utils/abrigo.js";
 import { adotarPet, contarAdotados } from "./utils/adocao.js";
 import {
   FILTROS_VAZIOS,
@@ -22,6 +29,9 @@ function App() {
   const [petParaRemover, setPetParaRemover] = useState(null);
   const [petParaAdotar, setPetParaAdotar] = useState(null);
   const [filtros, setFiltros] = useState(FILTROS_VAZIOS);
+  const [idDetalhes, setIdDetalhes] = useState(null);
+  const [nomeAbrigo, setNomeAbrigo] = useState(carregarNomeAbrigo);
+  const [editandoAbrigo, setEditandoAbrigo] = useState(false);
   const [tema, alternar] = useTema();
   const timerMensagem = useRef(null);
 
@@ -35,6 +45,18 @@ function App() {
   useEffect(() => {
     return () => clearTimeout(timerMensagem.current);
   }, []);
+
+  // O nome do abrigo aparece no título e na aba do navegador.
+  useEffect(() => {
+    salvarNomeAbrigo(nomeAbrigo);
+    document.title = nomeAbrigo;
+  }, [nomeAbrigo]);
+
+  function salvarNome(nome) {
+    setNomeAbrigo(nome);
+    setEditandoAbrigo(false);
+    avisar("Nome do abrigo atualizado!");
+  }
 
   // Toda vez que a lista muda (cadastro, edição, remoção...), salva de novo.
   useEffect(() => {
@@ -103,15 +125,24 @@ function App() {
 
   const totalAdotados = contarAdotados(pets);
   const petsVisiveis = filtrarPets(pets, filtros);
+  // Procura a criatura pelo id a cada renderização: se ela mudar, a janela atualiza.
+  const petDetalhes = pets.find((pet) => pet.id === idDetalhes) ?? null;
 
   return (
     <div className="app">
       <header className="topo">
-        <h1>PixelPet Rescue</h1>
+        <h1>{nomeAbrigo}</h1>
         <p>Adotar · Cuidar · Explorar</p>
         <p className="contador" aria-live="polite">
           Adoções: <strong>{totalAdotados}</strong>
         </p>
+        <button
+          type="button"
+          className="botao pequeno secundario botao-tema"
+          onClick={() => setEditandoAbrigo(true)}
+        >
+          Renomear abrigo
+        </button>{" "}
         <button
           type="button"
           className="botao pequeno secundario botao-tema"
@@ -155,13 +186,25 @@ function App() {
               key={pet.id}
               pet={pet}
               onAdotar={pedirAdocao}
+              onDetalhes={(item) => setIdDetalhes(item.id)}
               onFavoritar={favoritar}
               onEditar={iniciarEdicao}
               onRemover={pedirRemocao}
             />
           ))}
         </section>
+
+        <Painel pets={pets} />
       </main>
+
+      <EditarAbrigo
+        aberto={editandoAbrigo}
+        nomeAtual={nomeAbrigo}
+        aoSalvar={salvarNome}
+        aoFechar={() => setEditandoAbrigo(false)}
+      />
+
+      <PetDetalhes pet={petDetalhes} aoFechar={() => setIdDetalhes(null)} />
 
       <Confirmacao
         aberto={petParaAdotar !== null}
