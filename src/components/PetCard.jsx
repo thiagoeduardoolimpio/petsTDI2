@@ -1,11 +1,27 @@
+import IconeCoracao from "./IconeCoracao.jsx";
 import PetAvatar from "./PetAvatar.jsx";
 
-function PetCard({ pet, onEditar, onRemover }) {
-  const classeStatus = pet.status === "Disponível" ? "disponivel" : "adotado";
+function PetCard({ pet, onAdotar, onFavoritar, onEditar, onRemover }) {
+  const adotado = pet.status === "Adotado";
+  const classeStatus = adotado ? "adotado" : "disponivel";
 
   return (
     <article className={`card ${classeStatus}`}>
       <span className={`selo ${classeStatus}`}>{pet.status}</span>
+
+      <button
+        type="button"
+        className={`favorito ${pet.favorito ? "ativo" : ""}`}
+        onClick={() => onFavoritar(pet)}
+        aria-pressed={pet.favorito === true}
+        aria-label={
+          pet.favorito
+            ? `Remover ${pet.nome} dos favoritos`
+            : `Favoritar ${pet.nome}`
+        }
+      >
+        <IconeCoracao cheio={pet.favorito === true} />
+      </button>
 
       <div className="card-imagem">
         <PetAvatar
@@ -31,6 +47,15 @@ function PetCard({ pet, onEditar, onRemover }) {
       />
 
       <div className="acoes">
+        <button
+          type="button"
+          className="botao pequeno"
+          onClick={() => onAdotar(pet)}
+          disabled={adotado}
+          aria-label={adotado ? `${pet.nome} já foi adotado` : `Adotar ${pet.nome}`}
+        >
+          {adotado ? "Adotado" : "Adotar"}
+        </button>
         <button
           type="button"
           className="botao pequeno"

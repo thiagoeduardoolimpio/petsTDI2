@@ -48,6 +48,15 @@ select {
   margin-top: 12px;
 }
 
+.contador {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+}
+
+.contador strong {
+  color: var(--texto);
+}
+
 /* Lista e cartões */
 
 .lista {
@@ -130,6 +139,31 @@ select {
   height: 10px;
   margin-top: 4px;
   accent-color: var(--destaque);
+}
+
+.favorito {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.favorito:hover,
+.favorito.ativo {
+  color: var(--destaque);
+}
+
+.favorito:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
 }
 
 /* Avisos */
@@ -219,6 +253,34 @@ select {
 .acoes {
   justify-content: center;
   margin-top: 12px;
+}
+
+/* Pesquisa e filtros */
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.campo-busca {
+  grid-column: 1 / -1;
+}
+
+.campo-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.campo-check input {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  accent-color: var(--destaque);
 }
 
 /* Visual da criatura: prévia, cores e looks */
@@ -319,7 +381,8 @@ select {
 /* Responsivo: fica no fim para vencer as regras normais acima. */
 
 @media (max-width: 720px) {
-  .campos {
+  .campos,
+  .filtros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -333,7 +396,8 @@ select {
     padding: 12px;
   }
 
-  .campos {
+  .campos,
+  .filtros {
     grid-template-columns: 1fr;
   }
 

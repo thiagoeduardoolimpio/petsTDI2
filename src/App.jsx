@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import PetCard from "./components/PetCard.jsx";
 import PetForm from "./components/PetForm.jsx";
 import Confirmacao from "./components/Confirmacao.jsx";
+import Filtros from "./components/Filtros.jsx";
 import { useTema } from "./hooks/useTema.js";
+import { adotarPet, contarAdotados } from "./utils/adocao.js";
+import {
+  FILTROS_VAZIOS,
+  filtrarPets,
+  opcoesDe,
+} from "./utils/filtrarPets.js";
+import { alternarFavorito } from "./utils/favoritos.js";
 import { gerarId } from "./utils/id.js";
 import { carregarPets, salvarPets } from "./utils/persistencia.js";
 
@@ -12,6 +20,8 @@ function App() {
   const [petEmEdicao, setPetEmEdicao] = useState(null);
   const [mensagem, setMensagem] = useState("");
   const [petParaRemover, setPetParaRemover] = useState(null);
+  const [petParaAdotar, setPetParaAdotar] = useState(null);
+  const [filtros, setFiltros] = useState(FILTROS_VAZIOS);
   const [tema, alternar] = useTema();
   const timerMensagem = useRef(null);
 
@@ -52,6 +62,26 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Adoção: o botão abre a confirmação; adotar de verdade só depois do "sim".
+  function pedirAdocao(pet) {
+    setPetParaAdotar(pet);
+  }
+
+  function confirmarAdocao() {
+    const pet = petParaAdotar;
+    setPetParaAdotar(null);
+
+    const resultado = adotarPet(pets, pet.id);
+    if (!resultado.adotou) return;
+
+    setPets(resultado.pets);
+    avisar(`${pet.nome} foi adotado com sucesso!`);
+  }
+
+  function favoritar(pet) {
+    setPets((lista) => alternarFavorito(lista, pet.id));
+  }
+
   // O botão "Remover" do cartão só abre a confirmação...
   function pedirRemocao(pet) {
     setPetParaRemover(pet);
@@ -71,11 +101,17 @@ function App() {
     avisar(`${pet.nome} foi removido da lista.`);
   }
 
+  const totalAdotados = contarAdotados(pets);
+  const petsVisiveis = filtrarPets(pets, filtros);
+
   return (
     <div className="app">
       <header className="topo">
         <h1>PixelPet Rescue</h1>
         <p>Adotar · Cuidar · Explorar</p>
+        <p className="contador" aria-live="polite">
+          Adoções: <strong>{totalAdotados}</strong>
+        </p>
         <button
           type="button"
           className="botao pequeno secundario botao-tema"
@@ -101,19 +137,40 @@ function App() {
 
         <h2>Minhas Criaturas</h2>
 
+        <Filtros
+          filtros={filtros}
+          personalidades={opcoesDe(pets, "personalidade")}
+          aoMudar={setFiltros}
+          aoLimpar={() => setFiltros(FILTROS_VAZIOS)}
+        />
+
         {pets.length === 0 && <p>Nenhuma criatura cadastrada.</p>}
+        {pets.length > 0 && petsVisiveis.length === 0 && (
+          <p role="status">Nenhuma criatura encontrada</p>
+        )}
 
         <section className="lista" aria-label="Lista de criaturas">
-          {pets.map((pet) => (
+          {petsVisiveis.map((pet) => (
             <PetCard
               key={pet.id}
               pet={pet}
+              onAdotar={pedirAdocao}
+              onFavoritar={favoritar}
               onEditar={iniciarEdicao}
               onRemover={pedirRemocao}
             />
           ))}
         </section>
       </main>
+
+      <Confirmacao
+        aberto={petParaAdotar !== null}
+        titulo="Adotar criatura"
+        texto={`Confirma a adoção de ${petParaAdotar?.nome}?`}
+        rotuloConfirmar="Adotar"
+        aoConfirmar={confirmarAdocao}
+        aoCancelar={() => setPetParaAdotar(null)}
+      />
 
       <Confirmacao
         aberto={petParaRemover !== null}
