@@ -2,7 +2,6 @@ import { useState } from "react";
 import Dialogo from "./Dialogo.jsx";
 import { LIMITE_NOME, validarNomeAbrigo } from "../utils/abrigo.js";
 
-// Janela para trocar o nome do abrigo. Não deixa salvar com o campo vazio.
 function EditarAbrigo({ aberto, nomeAtual, aoSalvar, aoFechar }) {
   return (
     <Dialogo aberto={aberto} aoFechar={aoFechar} titulo="Nome do abrigo">

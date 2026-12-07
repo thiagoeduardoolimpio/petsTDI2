@@ -4,7 +4,7 @@ import { lerJSON, salvarJSON } from "./armazenamento.js";
 import { gerarId } from "./id.js";
 import { normalizarVisual } from "./visual.js";
 
-export const CHAVE_PETS = "pixelpet:pets";
+export const CHAVE_PETS = "pebble:pets";
 
 // Conserta ou descarta uma criatura vinda do localStorage.
 // Devolve null se não houver como aproveitar (sem nome, por exemplo).

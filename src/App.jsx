@@ -25,7 +25,6 @@ import { gerarId } from "./utils/id.js";
 import { carregarPets, salvarPets } from "./utils/persistencia.js";
 
 function App() {
-  // carregarPets lê o localStorage só na primeira renderização.
   const [pets, setPets] = useState(carregarPets);
   const [petEmEdicao, setPetEmEdicao] = useState(null);
   const [formAberto, setFormAberto] = useState(false);
@@ -51,7 +50,6 @@ function App() {
     return () => clearTimeout(timerMensagem.current);
   }, []);
 
-  // O nome do abrigo aparece no título e na aba do navegador.
   useEffect(() => {
     salvarNomeAbrigo(nomeAbrigo);
     document.title = nomeAbrigo;
@@ -63,12 +61,10 @@ function App() {
     avisar("Nome do abrigo atualizado!");
   }
 
-  // Toda vez que a lista muda (cadastro, edição, remoção...), salva de novo.
   useEffect(() => {
     salvarPets(pets);
   }, [pets]);
 
-  // O mesmo formulário serve para cadastrar (petEmEdicao = null) e editar.
   function abrirCadastro() {
     setPetEmEdicao(null);
     setFormAberto(true);
@@ -100,7 +96,6 @@ function App() {
     fecharFormulario();
   }
 
-  // Adoção: o botão abre a confirmação; adotar de verdade só depois do "sim".
   function pedirAdocao(pet) {
     setPetParaAdotar(pet);
   }
@@ -120,12 +115,10 @@ function App() {
     setPets((lista) => alternarFavorito(lista, pet.id));
   }
 
-  // O botão "Remover" do cartão só abre a confirmação...
   function pedirRemocao(pet) {
     setPetParaRemover(pet);
   }
 
-  // ...e a remoção de verdade acontece quando a pessoa confirma.
   function confirmarRemocao() {
     const pet = petParaRemover;
     setPetParaRemover(null);

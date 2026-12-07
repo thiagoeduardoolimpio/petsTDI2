@@ -1,6 +1,5 @@
 import Dialogo from "./Dialogo.jsx";
 
-// Janela de "tem certeza?". Serve para remover, adotar...
 function Confirmacao({
   aberto,
   titulo,

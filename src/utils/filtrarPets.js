@@ -7,7 +7,6 @@ export function normalizarTexto(texto) {
     .trim();
 }
 
-// Estado inicial dos filtros: tudo vazio mostra todas as criaturas.
 export const FILTROS_VAZIOS = {
   busca: "",
   especie: "",
@@ -16,7 +15,6 @@ export const FILTROS_VAZIOS = {
   somenteFavoritos: false,
 };
 
-// Devolve só as criaturas que combinam com TODOS os filtros escolhidos.
 // A busca de texto olha o nome e a espécie.
 export function filtrarPets(pets, filtros = FILTROS_VAZIOS) {
   const { busca, especie, personalidade, raridade, somenteFavoritos } = {
@@ -41,7 +39,6 @@ export function filtrarPets(pets, filtros = FILTROS_VAZIOS) {
   });
 }
 
-// Valores diferentes de um campo, para montar as opções do filtro.
 export function opcoesDe(pets, campo) {
   const valores = pets.map((pet) => pet[campo]).filter(Boolean);
   return [...new Set(valores)].sort((a, b) => a.localeCompare(b, "pt-BR"));

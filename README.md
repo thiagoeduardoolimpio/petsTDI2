@@ -1,77 +1,32 @@
-# PixelPet Rescue
+# Pebble
 
-Uma aplicação web para gerenciar criaturas virtuais, cuidar delas e explorar um sistema de adoção. Desenvolvido com React, JavaScript e CSS.
-
-## Preview
-
-![PixelPet Rescue](docs/prints/pixelpet-rescue.png)
+Abrigo virtual de criaturas para adotar, cuidar e explorar. Desenvolvido com React, JavaScript e CSS, com visual minimalista e fofo e tema claro e escuro.
 
 ## Funcionalidades
 
-- Cadastro de criaturas
-- Edição e remoção de criaturas
-- Sistema de adoção
-- Favoritos
-- Filtros de busca
-- Gerenciamento de energia
-- Persistência de dados com LocalStorage
-- Painel com estatísticas
-- Sistema de conquistas
-
-## Tecnologias
-
-- React
-- JavaScript
-- CSS
-- Vite
-- LocalStorage
+- Cadastro, edição e remoção de criaturas, com validação e confirmação
+- Adoção com confirmação e contador de adoções
+- Pesquisa por nome ou espécie, sem diferenciar acentos
+- Filtros combináveis por espécie, personalidade e raridade
+- Favoritos, com aba própria
+- Janela de detalhes de cada criatura
+- Painel do abrigo com totais e criaturas por espécie
+- Nome do abrigo personalizável
+- Ateliê para vestir os personagens
+- Tema claro e escuro, que segue o sistema e lembra a escolha
+- Dados salvos no navegador (localStorage)
 
 ## Executando o projeto
 
-Clone o repositório:
-
-```bash
-git clone https://github.com/thiagoeduardoolimpio/pixelpetrescue.git
-```
-
-Entre na pasta do projeto:
-
-```bash
-cd pixelpetrescue
-```
-
-Instale as dependências:
-
 ```bash
 npm install
-```
-
-Inicie o servidor de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-## Estrutura
+Outros comandos:
 
-```text
-src/
-├── components/
-├── data/
-├── utils/
-├── App.jsx
-├── main.jsx
-└── index.css
-
-docs/
-└── prints/
-    └── pixelpet-rescue.png
+```bash
+npm test        # testes das regras (node:test)
+npm run lint    # análise do código
+npm run build   # versão de produção
 ```
-
-## Demonstração
-
-[PixelPet Rescue — Acessar aplicação](https://pixelpetrecuethiagoolimpio.vercel.app)
-
----
-
-Desenvolvido como projeto acadêmico de Tecnologia em Desenvolvimento de Internet.

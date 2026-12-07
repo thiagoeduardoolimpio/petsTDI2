@@ -2,8 +2,6 @@ import { RARIDADES } from "../data/opcoes.js";
 import { ESPECIES } from "../data/visual.js";
 import { temFiltroAtivo } from "../utils/filtrarPets.js";
 
-// Barra de pesquisa e filtros ("Encontre seu companheiro").
-// "filtros" é um objeto: { busca, especie, personalidade, raridade }.
 function Filtros({ filtros, personalidades, aoMudar, aoLimpar }) {
   function mudar(campo, valor) {
     aoMudar({ ...filtros, [campo]: valor });

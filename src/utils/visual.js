@@ -23,7 +23,6 @@ export function normalizarVisual(visual, especie) {
   };
 }
 
-// Aplica um preset mantendo a cor escolhida.
 export function aplicarLook(visual, look) {
   return {
     ...visual,

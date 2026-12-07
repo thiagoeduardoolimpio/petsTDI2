@@ -1,4 +1,3 @@
-/* Janelas (<dialog>) com fundo desfocado e painel de vidro. */
 
 .dialogo {
   width: min(560px, calc(100vw - 32px));
@@ -73,7 +72,6 @@
   }
 }
 
-/* Janela mais larga, usada pelo formulário da criatura. */
 .dialogo.largo {
   width: min(780px, calc(100vw - 32px));
 }

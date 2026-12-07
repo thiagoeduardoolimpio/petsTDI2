@@ -13,7 +13,7 @@ import { normalizarVisual } from "../utils/visual.js";
 
 const TINTA = "#2b2438";
 
-// ---------- Peças pequenas ----------
+// Peças pequenas
 
 function Estrela({ x, y, s = 1, fill = "#ffd84d" }) {
   return (
@@ -66,7 +66,7 @@ function Rosto({ y, tela = false, boca = "sorriso" }) {
   );
 }
 
-// ---------- Espécies ----------
+// Espécies
 // Corpo recebe as props de pintura (fill, stroke...). O mesmo desenho também
 // serve de máscara (clipPath) para a roupa não vazar para fora do corpo.
 
@@ -202,7 +202,7 @@ const ESPECIES_SVG = {
   },
 };
 
-// ---------- Chapéus (base em y = 40, topo da cabeça em y = 30) ----------
+// Chapéus (base em y = 40, topo da cabeça em y = 30)
 
 const CHAPEUS_SVG = {
   nenhum: () => null,
@@ -280,7 +280,7 @@ const CHAPEUS_SVG = {
   ),
 };
 
-// ---------- Roupas (pescoço em y = 86) ----------
+// Roupas (pescoço em y = 86)
 // Tras é desenhado atrás do corpo, Frente na frente (cortado pelo corpo).
 
 const ROUPAS_SVG = {
@@ -366,7 +366,7 @@ const ROUPAS_SVG = {
   },
 };
 
-// ---------- Acessórios ----------
+// Acessórios
 // "rosto" fica na altura dos olhos; "fone" acompanha a cabeça.
 
 const ACESSORIOS_SVG = {
@@ -417,7 +417,7 @@ const ACESSORIOS_SVG = {
   },
 };
 
-// ---------- Componente ----------
+// Componente
 
 function PetAvatar({ especie, visual, rotulo = "Criatura", tamanho = 96 }) {
   // useId gera ":r1:"; os dois-pontos atrapalham o url(#...) do SVG.

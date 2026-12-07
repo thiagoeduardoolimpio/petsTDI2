@@ -1,10 +1,9 @@
 import { lerJSON, salvarJSON } from "./armazenamento.js";
 
-export const CHAVE_ABRIGO = "pixelpet:abrigo";
-export const NOME_PADRAO = "PixelPet Rescue";
+export const CHAVE_ABRIGO = "pebble:abrigo";
+export const NOME_PADRAO = "Pebble";
 export const LIMITE_NOME = 40;
 
-// Devolve o texto do erro, ou "" quando o nome é válido.
 export function validarNomeAbrigo(nome) {
   const limpo = String(nome ?? "").trim();
 

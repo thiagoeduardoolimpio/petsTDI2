@@ -1,14 +1,12 @@
 import IconeCoracao from "./IconeCoracao.jsx";
 import PetAvatar from "./PetAvatar.jsx";
 
-// Cartão da lista: mostra só o resumo. O restante fica na janela de detalhes.
 function PetCard({ pet, onAdotar, onDetalhes, onFavoritar }) {
   const adotado = pet.status === "Adotado";
   const classeStatus = adotado ? "adotado" : "disponivel";
 
   return (
     <article className={`card ${classeStatus}`}>
-      {/* O personagem fica "saindo" pela borda de cima do cartão. */}
       <div className="card-palco">
         <PetAvatar
           especie={pet.especie}

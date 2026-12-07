@@ -1,4 +1,3 @@
-// Coração desenhado em SVG (cheio quando favoritado).
 function IconeCoracao({ cheio = false }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

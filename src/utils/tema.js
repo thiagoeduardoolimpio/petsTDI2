@@ -1,6 +1,6 @@
 import { lerJSON } from "./armazenamento.js";
 
-export const CHAVE_TEMA = "pixelpet:tema";
+export const CHAVE_TEMA = "pebble:tema";
 
 const TEMAS = ["claro", "escuro"];
 

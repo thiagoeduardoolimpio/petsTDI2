@@ -1,4 +1,4 @@
-import "../../styles/detalhes.css";
+import "../styles/detalhes.css";
 import Dialogo from "./Dialogo.jsx";
 import PetAvatar from "./PetAvatar.jsx";
 import { ACESSORIOS, CHAPEUS, CORES, ROUPAS } from "../data/visual.js";
@@ -6,7 +6,6 @@ import { normalizarVisual } from "../utils/visual.js";
 
 const nomeDe = (lista, id) => lista.find((item) => item.id === id)?.nome ?? "";
 
-// Janela com todas as informações da criatura (o cartão mostra só um resumo).
 function PetDetalhes({ pet, aoEditar, aoRemover, aoFechar }) {
   const visual = normalizarVisual(pet?.visual, pet?.especie);
 

@@ -1,5 +1,3 @@
-// Navegação entre as seções do app.
-// "abas" é uma lista de { id, rotulo, contagem }.
 function Abas({ abas, atual, aoMudar }) {
   return (
     <nav className="abas" aria-label="Seções do abrigo">

@@ -13,7 +13,6 @@ import {
 } from "../utils/visual.js";
 import PetAvatar from "./PetAvatar.jsx";
 
-// Cada aba do ateliê edita um campo do "visual" (menos "looks", que troca três).
 const CATEGORIAS = [
   { id: "chapeu", rotulo: "Chapéus", itens: CHAPEUS },
   { id: "roupa", rotulo: "Roupas", itens: ROUPAS },
@@ -28,7 +27,6 @@ function Atelie({ especie, visual, inicial, aoMudar }) {
   const [categoriaId, setCategoriaId] = useState("chapeu");
   const categoria = CATEGORIAS.find((item) => item.id === categoriaId);
 
-  // Mostra como o personagem ficaria com a opção da miniatura.
   function visualCom(item) {
     return categoriaId === "looks"
       ? aplicarLook(visual, item)

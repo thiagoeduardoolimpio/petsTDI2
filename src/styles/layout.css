@@ -1,4 +1,3 @@
-/* Estrutura da página: fundo, cabeçalho de vidro e aviso flutuante. */
 
 body {
   min-height: 100dvh;
@@ -23,7 +22,7 @@ body::before {
   padding: 0 16px 48px;
 }
 
-/* ---------- Cabeçalho de vidro ---------- */
+/* Cabeçalho de vidro */
 
 .cabecalho {
   position: sticky;
@@ -89,7 +88,7 @@ body::before {
   font-size: 1.05rem;
 }
 
-/* ---------- Aviso flutuante ---------- */
+/* Aviso flutuante */
 
 .toast {
   position: fixed;
@@ -116,7 +115,7 @@ body::before {
   }
 }
 
-/* ---------- Abas ---------- */
+/* Abas */
 
 .abas {
   display: flex;

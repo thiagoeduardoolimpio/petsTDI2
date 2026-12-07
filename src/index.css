@@ -1,9 +1,9 @@
-@import "../styles/tema.css";
-@import "../styles/botoes.css";
-@import "../styles/dialogo.css";
-@import "../styles/layout.css";
-@import "../styles/cartoes.css";
-@import "../styles/atelie.css";
+@import "./styles/tema.css";
+@import "./styles/botoes.css";
+@import "./styles/dialogo.css";
+@import "./styles/layout.css";
+@import "./styles/cartoes.css";
+@import "./styles/atelie.css";
 
 /* Base */
 
@@ -70,7 +70,6 @@ select {
   font-weight: 600;
 }
 
-/* Campos de texto e de seleção com o mesmo tamanho. */
 .campo input,
 .campo select {
   width: 100%;

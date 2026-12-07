@@ -1,7 +1,6 @@
-import "../../styles/painel.css";
+import "../styles/painel.css";
 import { resumirAbrigo } from "../utils/painel.js";
 
-// Painel do abrigo: números resumidos e criaturas por espécie.
 function Painel({ pets }) {
   const resumo = resumirAbrigo(pets);
   const maior = Math.max(1, ...resumo.porEspecie.map((item) => item.quantidade));

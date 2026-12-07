@@ -59,8 +59,6 @@
   outline-offset: 3px;
 }
 
-/* variações: só trocam as três cores */
-
 .botao.secundario {
   --cor: var(--secundario);
   --cor-sombra: var(--secundario-sombra);
@@ -81,7 +79,6 @@
   font-size: 0.875rem;
 }
 
-/* Quem prefere menos movimento não vê o botão se mexer. */
 @media (prefers-reduced-motion: reduce) {
   .botao {
     transition: none;
@@ -93,7 +90,6 @@
   }
 }
 
-/* Botão flutuante "Nova criatura". */
 .botao.flutuante {
   position: fixed;
   right: 20px;

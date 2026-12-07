@@ -7,7 +7,6 @@ function Dialogo({ aberto, aoFechar, titulo, largo = false, children }) {
   const ref = useRef(null);
   const idTitulo = useId();
 
-  // Abre ou fecha o <dialog> conforme a prop "aberto".
   useEffect(() => {
     const dialogo = ref.current;
     if (!dialogo) return;
@@ -42,7 +41,6 @@ function Dialogo({ aberto, aoFechar, titulo, largo = false, children }) {
           </button>
         </header>
 
-        {/* O conteúdo só existe enquanto a janela está aberta. */}
         {aberto && children}
       </div>
     </dialog>
