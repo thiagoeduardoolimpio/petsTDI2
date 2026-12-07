@@ -1,9 +1,22 @@
 import IconeCoracao from "./IconeCoracao.jsx";
 import PetAvatar from "./PetAvatar.jsx";
+import {
+  estaFaminto,
+  formatarTempo,
+  nivelAtual,
+  podeAlimentar,
+  tempoAteFome,
+  tempoAteRefeicao,
+} from "../utils/nivel.js";
 
-function PetCard({ pet, onAdotar, onDetalhes, onFavoritar }) {
+function PetCard({ pet, agora, onAdotar, onAlimentar, onDetalhes, onFavoritar }) {
   const adotado = pet.status === "Adotado";
   const classeStatus = adotado ? "adotado" : "disponivel";
+
+  const podeComer = podeAlimentar(pet, agora);
+  const faminto = estaFaminto(pet, agora);
+  const ateFome = tempoAteFome(pet, agora);
+  const urgente = faminto || ateFome <= 4 * 60 * 60 * 1000;
 
   return (
     <article className={`card ${classeStatus}`}>
@@ -35,7 +48,11 @@ function PetCard({ pet, onAdotar, onDetalhes, onFavoritar }) {
         {pet.especie} · {pet.raridade}
       </p>
       <p className="detalhe">{pet.personalidade}</p>
-      <span className={`selo ${classeStatus}`}>{pet.status}</span>
+
+      <div className="selos">
+        <span className={`selo ${classeStatus}`}>{pet.status}</span>
+        <span className="selo nivel">Nível {nivelAtual(pet, agora)}</span>
+      </div>
 
       <div className="energia-linha">
         <span>Energia</span>
@@ -49,7 +66,26 @@ function PetCard({ pet, onAdotar, onDetalhes, onFavoritar }) {
         <span>{pet.energia}</span>
       </div>
 
+      <p className={`fome ${urgente ? "alerta" : ""}`}>
+        {faminto
+          ? `Com fome! Perde outro nível em ${formatarTempo(ateFome)}`
+          : `Precisa comer em ${formatarTempo(ateFome)}`}
+      </p>
+
       <div className="acoes">
+        <button
+          type="button"
+          className="botao pequeno"
+          onClick={() => onAlimentar(pet)}
+          disabled={!podeComer}
+          aria-label={
+            podeComer
+              ? `Alimentar ${pet.nome}`
+              : `${pet.nome} está satisfeito, pode comer de novo em ${formatarTempo(tempoAteRefeicao(pet, agora))}`
+          }
+        >
+          {podeComer ? "Alimentar" : "Satisfeito"}
+        </button>
         <button
           type="button"
           className="botao pequeno"

@@ -57,9 +57,16 @@
   filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.12));
 }
 
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
 .selo {
   display: inline-block;
-  margin-top: 8px;
   padding: 2px 12px;
   border-radius: 999px;
   font-size: 0.75rem;
@@ -74,6 +81,22 @@
 .selo.adotado {
   background: var(--secundario);
   color: var(--texto-suave);
+}
+
+.selo.nivel {
+  background: var(--destaque-suave);
+  color: var(--destaque);
+}
+
+.fome {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fome.alerta {
+  color: var(--erro-texto);
 }
 
 .favorito {
@@ -161,8 +184,13 @@
 }
 
 .card .acoes {
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   margin-top: 12px;
+}
+
+.card .acoes .secundario {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 540px) {

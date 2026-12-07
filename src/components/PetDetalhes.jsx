@@ -2,11 +2,12 @@ import "../styles/detalhes.css";
 import Dialogo from "./Dialogo.jsx";
 import PetAvatar from "./PetAvatar.jsx";
 import { ACESSORIOS, CHAPEUS, CORES, ROUPAS } from "../data/visual.js";
+import { nivelAtual } from "../utils/nivel.js";
 import { normalizarVisual } from "../utils/visual.js";
 
 const nomeDe = (lista, id) => lista.find((item) => item.id === id)?.nome ?? "";
 
-function PetDetalhes({ pet, aoEditar, aoRemover, aoFechar }) {
+function PetDetalhes({ pet, agora, aoEditar, aoRemover, aoFechar }) {
   const visual = normalizarVisual(pet?.visual, pet?.especie);
 
   return (
@@ -42,6 +43,17 @@ function PetDetalhes({ pet, aoEditar, aoRemover, aoFechar }) {
                 value={pet.energia}
                 aria-label={`Energia de ${pet.nome}`}
               />
+            </dd>
+
+            <dt>Nível</dt>
+            <dd>{nivelAtual(pet, agora)}</dd>
+
+            <dt>Última refeição</dt>
+            <dd>
+              {new Date(pet.ultimaRefeicao).toLocaleString("pt-BR", {
+                dateStyle: "short",
+                timeStyle: "short",
+              })}
             </dd>
 
             <dt>Status</dt>

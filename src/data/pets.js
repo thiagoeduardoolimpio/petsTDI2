@@ -4,6 +4,7 @@ export const petsIniciais = [
   {
     id: 1,
     nome: "Drako",
+    nivel: 4,
     especie: "Dragão",
     energia: 80,
     personalidade: "Aventureiro",
@@ -14,6 +15,7 @@ export const petsIniciais = [
   {
     id: 2,
     nome: "Bubbles",
+    nivel: 2,
     especie: "Polvo",
     energia: 60,
     personalidade: "Calmo",
@@ -24,6 +26,7 @@ export const petsIniciais = [
   {
     id: 3,
     nome: "Luna",
+    nivel: 6,
     especie: "Gato",
     energia: 100,
     personalidade: "Brincalhão",
@@ -34,6 +37,7 @@ export const petsIniciais = [
   {
     id: 4,
     nome: "Byte",
+    nivel: 3,
     especie: "Robô",
     energia: 45,
     personalidade: "Curioso",
@@ -44,6 +48,7 @@ export const petsIniciais = [
   {
     id: 5,
     nome: "Salvatore",
+    nivel: 5,
     especie: "Fantasma",
     energia: 66,
     personalidade: "Vingativo",

@@ -8,6 +8,7 @@ import EditarAbrigo from "./components/EditarAbrigo.jsx";
 import Filtros from "./components/Filtros.jsx";
 import Painel from "./components/Painel.jsx";
 import PetDetalhes from "./components/PetDetalhes.jsx";
+import { useAgora } from "./hooks/useAgora.js";
 import { useTema } from "./hooks/useTema.js";
 import {
   carregarNomeAbrigo,
@@ -22,6 +23,7 @@ import {
 } from "./utils/filtrarPets.js";
 import { alternarFavorito, contarFavoritos } from "./utils/favoritos.js";
 import { gerarId } from "./utils/id.js";
+import { alimentarPet, estadoInicial } from "./utils/nivel.js";
 import { carregarPets, salvarPets } from "./utils/persistencia.js";
 
 function App() {
@@ -37,6 +39,7 @@ function App() {
   const [nomeAbrigo, setNomeAbrigo] = useState(carregarNomeAbrigo);
   const [editandoAbrigo, setEditandoAbrigo] = useState(false);
   const [tema, alternar] = useTema();
+  const [agora, atualizarAgora] = useAgora();
   const timerMensagem = useRef(null);
 
   // Cancela o aviso anterior para não apagar uma mensagem mais recente.
@@ -63,7 +66,9 @@ function App() {
 
   useEffect(() => {
     salvarPets(pets);
-  }, [pets]);
+    // a lista mudou (ex.: alguém comeu): atualiza a hora usada nos cálculos
+    atualizarAgora();
+  }, [pets, atualizarAgora]);
 
   function abrirCadastro() {
     setPetEmEdicao(null);
@@ -89,7 +94,10 @@ function App() {
       );
       avisar("Criatura atualizada com sucesso!");
     } else {
-      setPets((lista) => [...lista, { ...dados, id: gerarId() }]);
+      setPets((lista) => [
+        ...lista,
+        { ...dados, id: gerarId(), ...estadoInicial() },
+      ]);
       avisar("Criatura cadastrada com sucesso!");
     }
 
@@ -109,6 +117,15 @@ function App() {
 
     setPets(resultado.pets);
     avisar(`${pet.nome} foi adotado com sucesso!`);
+  }
+
+  function alimentar(pet) {
+    const resultado = alimentarPet(pets, pet.id);
+    if (!resultado.alimentou) return;
+
+    const alimentado = resultado.pets.find((item) => item.id === pet.id);
+    setPets(resultado.pets);
+    avisar(`${pet.nome} comeu e agora está no nível ${alimentado.nivel}!`);
   }
 
   function favoritar(pet) {
@@ -206,7 +223,9 @@ function App() {
                   <PetCard
                     key={pet.id}
                     pet={pet}
+                    agora={agora}
                     onAdotar={pedirAdocao}
+                    onAlimentar={alimentar}
                     onDetalhes={(item) => setIdDetalhes(item.id)}
                     onFavoritar={favoritar}
                   />
@@ -252,6 +271,7 @@ function App() {
 
         <PetDetalhes
           pet={petDetalhes}
+          agora={agora}
           aoEditar={(pet) => {
             setIdDetalhes(null);
             iniciarEdicao(pet);

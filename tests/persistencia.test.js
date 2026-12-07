@@ -7,6 +7,7 @@ import {
   normalizarPet,
   salvarPets,
 } from "../src/utils/persistencia.js";
+import { INTERVALO_REFEICAO, NIVEL_MAXIMO } from "../src/utils/nivel.js";
 
 function armazenamentoCom(dados) {
   const guardado = { ...dados };
@@ -18,17 +19,23 @@ function armazenamentoCom(dados) {
   };
 }
 
+const nomes = (pets) => pets.map((pet) => pet.nome);
+
 test("sem dados salvos, começa com as criaturas padrão", () => {
   armazenamentoCom({});
-  assert.deepEqual(carregarPets(), petsIniciais);
+  const pets = carregarPets();
+
+  assert.deepEqual(nomes(pets), nomes(petsIniciais));
+  assert.equal(pets[0].nivel, petsIniciais[0].nivel);
+  assert.equal(Number.isFinite(pets[0].ultimaRefeicao), true);
 });
 
 test("dado corrompido não gera erro e volta ao padrão", () => {
   armazenamentoCom({ [CHAVE_PETS]: "{quebrado" });
-  assert.deepEqual(carregarPets(), petsIniciais);
+  assert.deepEqual(nomes(carregarPets()), nomes(petsIniciais));
 
   armazenamentoCom({ [CHAVE_PETS]: '{"nao":"e lista"}' });
-  assert.deepEqual(carregarPets(), petsIniciais);
+  assert.deepEqual(nomes(carregarPets()), nomes(petsIniciais));
 });
 
 test("salvar e carregar mantém os dados", () => {
@@ -69,7 +76,23 @@ test("itens sem nome são descartados e campos inválidos são consertados", () 
 
 test("se nenhum item for aproveitável, volta ao padrão", () => {
   armazenamentoCom({ [CHAVE_PETS]: JSON.stringify([null, 3, { nome: "" }]) });
-  assert.deepEqual(carregarPets(), petsIniciais);
+  assert.deepEqual(nomes(carregarPets()), nomes(petsIniciais));
+});
+
+test("dados antigos, sem nível e refeição, ganham valores padrão", () => {
+  const agora = 1_700_000_000_000;
+  const pet = normalizarPet({ nome: "Nina" }, agora);
+
+  assert.equal(pet.nivel, 1);
+  assert.equal(pet.ultimaRefeicao, agora - INTERVALO_REFEICAO);
+});
+
+test("nível e refeição inválidos são consertados", () => {
+  const pet = normalizarPet({ nome: "Nina", nivel: 99, ultimaRefeicao: null }, 5);
+  assert.equal(pet.nivel, NIVEL_MAXIMO);
+  assert.equal(pet.ultimaRefeicao, 5 - INTERVALO_REFEICAO);
+
+  assert.equal(normalizarPet({ nome: "Nina", nivel: -4 }).nivel, 1);
 });
 
 test("normalizarPet rejeita o que não é objeto", () => {
